@@ -221,6 +221,18 @@ h1{margin:0;font-size:32px;letter-spacing:.03em}
 .wi-exp{font-size:13px;color:#42566f;margin-top:6px;line-height:1.7}
 footer{margin-top:26px;padding:16px 20px 26px;text-align:center;color:#7a8ca3;font-size:12.5px;border-top:1px solid var(--line)}
 
+
+/* ===== 考试结构 / 简答·综合 ===== */
+.exam-box{margin-top:12px;background:#f4f8ff;border:1px solid #cfdff3;border-radius:12px;padding:11px 14px}
+.exam-title{font-weight:800;color:#173b70;font-size:14px;margin-bottom:7px}
+.exam-pills{display:flex;gap:7px;flex-wrap:wrap}
+.exam-pill{background:#fff;border:1px solid #d3e0f2;border-radius:8px;padding:4px 10px;font-size:12.5px;color:#2b4a76;white-space:nowrap;line-height:1.5}
+.exam-pill b{color:#102a4c;margin-right:5px}
+.exam-pill.total{background:#fff3e3;border-color:#efd3ab;color:#8a4c0c}
+.exam-pill.total b{color:#8a4c0c}
+.sa-list{display:flex;flex-direction:column;gap:2px}
+.sa-list .ex{margin:6px 0}
+
 /* ===== 响应式 ===== */
 @media (max-width:900px){
   .header-inner{flex-direction:column;align-items:flex-start;gap:12px;padding-top:24px;padding-bottom:20px}
@@ -274,6 +286,7 @@ footer{margin-top:26px;padding:16px 20px 26px;text-align:center;color:#7a8ca3;fo
       <span class="chip"><b>12</b> 套雨课堂习题</span>
       <span class="chip"><b>20</b> 道原错题</span>
       <span class="chip"><b>1</b> 道计算题（伯努利）</span>
+      <span class="chip"><b>55</b> 题 · 100 分</span>
     </div>
   </div>
 </header>
@@ -283,6 +296,7 @@ footer{margin-top:26px;padding:16px 20px 26px;text-align:center;color:#7a8ca3;fo
   <button class="tab" data-tab="quiz" type="button">🎯 互动刷题</button>
   <button class="tab" data-tab="kp" type="button">📌 知识点索引</button>
   <button class="tab" data-tab="calc" type="button">🧮 伯努利计算</button>
+  <button class="tab" data-tab="sa" type="button">📝 简答·综合</button>
   <button class="tab" data-tab="var" type="button">🔁 变式训练</button>
   <button class="tab" data-tab="memo" type="button">⚡ 速记·错题</button>
 </nav>
@@ -316,9 +330,20 @@ footer{margin-top:26px;padding:16px 20px 26px;text-align:center;color:#7a8ca3;fo
           <ol>
             <li>期末会从雨课堂 119 题里出，但<b>不会一模一样</b>：多选可能改成单选，单选也可能改成多选。</li>
             <li>所以背题要背<b>知识点</b>：去 <a href="#" data-goto="kp">知识点索引</a> 按知识点过一遍，别只记“哪几个字母”。</li>
-            <li><b>计算题明确有 1 道伯努利方程</b>：去 <a href="#" data-goto="calc">伯努利计算</a> 把 5 个例题 + 3 个练习做熟。</li>
-            <li>雨课堂原错题 20 道优先清掉（见 <a href="#" data-goto="memo">速记·错题</a>），再做 <a href="#" data-goto="var">变式训练</a>。</li>
+            <li><b>计算题明确有 1 道伯努利方程</b>：去 <a href="#" data-goto="calc">伯努利计算</a> 把 5 个例题 + 3 个练习做熟；系统综合题（供料器、并联吸入段、风机全压）见 <a href="#" data-goto="sa">简答·综合</a>。</li>
+            <li><b>简答 4 题 × 5 分 + 综合 1 题 × 15 分</b>：见 <a href="#" data-goto="sa">简答·综合</a>；雨课堂原错题 20 道优先清掉（<a href="#" data-goto="memo">速记·错题</a>），再做 <a href="#" data-goto="var">变式训练</a>。</li>
           </ol>
+          <div class="exam-box">
+            <div class="exam-title">考试题型与分值（老师口径）：55 题 · 100 分</div>
+            <div class="exam-pills">
+              <span class="exam-pill"><b>单选</b>25 题 × 1 分 = 25 分</span>
+              <span class="exam-pill"><b>多选</b>15 题 × 2 分 = 30 分</span>
+              <span class="exam-pill"><b>填空</b>10 题 × 1 分 = 10 分</span>
+              <span class="exam-pill"><b>简答</b>4 题 × 5 分 = 20 分</span>
+              <span class="exam-pill"><b>综合</b>1 题 × 15 分 = 15 分</span>
+              <span class="exam-pill total"><b>合计</b>55 题 · 100 分</span>
+            </div>
+          </div>
         </div>
         <section class="ks-chapter" id="sec-ch1" data-ch="1">
   <div class="ch-head"><span class="ch-num">第 1 章</span><h2>企业物流技术概论</h2><p class="ch-sub">物流概念与观念 · 企业物流 · 物流技术与装备</p></div>
@@ -1516,6 +1541,7 @@ footer{margin-top:26px;padding:16px 20px 26px;text-align:center;color:#7a8ca3;fo
   <div class="calc-kicker">计算题专项 · 老师明确会考 1 道计算题</div>
   <h2>伯努利方程计算专项</h2>
   <p>只抓一条主线：<b>连续性方程找速度 → 算动压 → 列实际伯努利方程（或压损=全压差）→ 求静压 / 压损 / 风机风压</b>。符号、单位与课件 7.2 节保持一致：ρ = 1.2 kg/m³（20 ℃），g = 9.81 m/s²，1 mmH₂O ≈ 9.81 Pa。</p>
+  <p style="margin-top:6px">综合题（15 分：供料器压力损失、并联吸入段、风机全压 = 出口动压 + 各段阻力）→ 见 <a href="#" data-goto="sa" style="color:#ffd59a;font-weight:700">简答·综合</a> 页。</p>
 </div>
 
 <section class="calc-grid">
@@ -1694,6 +1720,224 @@ footer{margin-top:26px;padding:16px 20px 26px;text-align:center;color:#7a8ca3;fo
   </div>
   <p class="tool-note">说明：速算工具仅作核对用；考试请写清公式与步骤。</p>
 </section>
+
+  </section>
+
+  <!-- ================= 简答·综合 ================= -->
+  <section id="page-sa" class="page">
+    <div class="card intro-card">
+  <div class="intro-kicker">考试题型 · 老师口径</div>
+  <h2>简答 4×5 = 20 分　+　综合 1×15 = 15 分</h2>
+  <p>全卷 55 题、100 分：客观题 65 分（单选 25×1、多选 15×2、填空 10×1）在「互动刷题」里练；本页专门准备<b>主观题 35 分</b>：综合题（气力输送系统压力损失 + 风机全压）与简答题高频题库。</p>
+  <div class="exam-pills">
+    <span class="exam-pill"><b>单选</b>25 题 × 1 分 = 25 分</span>
+    <span class="exam-pill"><b>多选</b>15 题 × 2 分 = 30 分</span>
+    <span class="exam-pill"><b>填空</b>10 题 × 1 分 = 10 分</span>
+    <span class="exam-pill"><b>简答</b>4 题 × 5 分 = 20 分</span>
+    <span class="exam-pill"><b>综合</b>1 题 × 15 分 = 15 分</span>
+    <span class="exam-pill total"><b>合计</b>55 题 · 100 分</span>
+  </div>
+  <p style="font-size:13px;color:#62758e;margin-top:10px">说明：简答题是按课件与雨课堂 119 题考点整理的重点题（非老师原题，供答题要点背诵）；综合题三个模型按三张原图（1 张课件 + 2 张手写）逐符号核对，豆包整理稿的 2 处符号/笔误已在正文中标出并改正。</p>
+</div>
+
+<h2 class="sec-h">一、综合题（15 分）：气力输送系统压力损失与风机全压</h2>
+<div class="card intro-card" style="border-left-color:#2a5aa8">
+  <p>综合题最可能把三块串起来考：<b>①供料器压力损失 → ②并联吸入段折合 → ③风机全压 = 出口动压 + 各段阻力之和</b>。三张原图分别对应这三个模型，下面按原图逐项整理。</p>
+</div>
+
+<article class="kcard">
+  <h3><span class="knum">模型 1</span>供料器压力损失（课件原图）</h3>
+  <ul>
+    <li>设供料器 <b>I-I 截面</b>、<b>II-II 截面</b> 的全压分别为 H₁、H₂，风量 Q₁、Q₂，供料器效率 η：<code class="f">H₁Q₁η = H₂Q₂</code></li>
+    <li>附加风量：<code class="f">Q₂ = Q₁ + q，q = (0.05~0.10)Q₁</code></li>
+    <li>代入：<code class="f">H₁Q₁η = H₂(Q₁+q) = (1.05~1.10)H₂Q₁</code> → <code class="f">H₁η = (1.05~1.10)H₂</code></li>
+    <li>效率：<code class="f">η = (1.05~1.10)H₂ / H₁</code></li>
+    <li>几何与截面：收缩段收缩角 <b>≤20°</b>，扩散段扩散角 <b>≤8°</b>；I-I 截面 hⅠ×b、风速 vⅠ；II-II 截面 hⅡ×b、风速 vⅡ。</li>
+  </ul>
+  <div class="qref">对应课件 P278–P279；原图：课件幻灯片《②压力损失计算》</div>
+</article>
+
+<article class="kcard">
+  <h3><span class="knum">模型 2</span>并联吸入段 → 风机压头（手写笔记 1）</h3>
+  <p><b>已知：</b>两支管 Δp₁ = 60 Pa、Δp₂ = 68 Pa；汇合点至风机进口段阻力 Δpλ = 80 Pa；压出段 H出 = 20 Pa。</p>
+  <ol class="steps">
+    <li>并联管段折合：<code class="f">H分 = −max(|Δp₁|, |Δp₂|) = −max(60, 68) = −60 Pa</code></li>
+    <li>至风机进口：<code class="f">H分 = H内进 + Δpλ</code> → <code class="f">H内进 = H分 − Δpλ = −60 − 80 = −140 Pa</code></li>
+    <li>入口校核：<code class="f">H0 = H分 + Δp12 = −60 + 60 = 0 Pa</code>，与进口通大气 H0=0 一致。
+      <div class="fb-warn">⚠ 原稿此行写成 “H0 = −60 + 80 = 20 Pa?”（作者自己打了问号）；上一行明确 Δp12=60 Pa，故 80 系笔误，应为 −60+60=0 Pa。</div></li>
+    <li>风机所需压头：<code class="f">H用 = |H内进| + |H出| = 140 + 20 = 160 Pa</code>（= H出 − H内进 = 20−(−140)）</li>
+  </ol>
+  <div class="qref">原图：手写笔记 1（并联吸入段示意）</div>
+</article>
+
+<article class="kcard">
+  <h3><span class="knum">模型 3</span>风机全压 = 出口动压 + 系统全部阻力（手写笔记 2）</h3>
+  <p><b>流程：</b>进风 → 风机 → 喷射式加料器 → 旋风分离器 → 系统出口；沿程阻力 Δp₁（风机出口至加料器）、Δp₂（加料器段）、Δpc（旋风分离器段）。</p>
+  <ol class="steps">
+    <li>边界条件：风机进口全压 <code class="f">H0 = 0</code>；系统出口静压 <code class="f">ps = 0</code>，故出口全压 <code class="f">H5 = ps + Hd5 = ρv5²/2</code></li>
+    <li>风机出口断面 1-1 → 系统出口 5-5：<code class="f">H1 = H5 + ΣΔp = ρv5²/2 + Δp₁ + Δp₂ + Δpc</code></li>
+    <li>风机全压：<code class="f">HA = H出 − H进 = H1 − H0 = ρv5²/2 + Δp₁ + Δp₂ + Δpc</code></li>
+    <li><b>结论：</b>风机全压 = 系统出口动压 + 全部管路及设备阻力损失。</li>
+  </ol>
+  <div class="fb-warn">⚠ 原图第 2 行下标是 H₁（风机出口断面全压），豆包整理稿写成 H5−H0（出口全压−进口全压）会漏掉 ΣΔp，已改为 H1−H0。</div>
+  <div class="qref">原图：手写笔记 2（系统流程图）</div>
+</article>
+
+<article class="kcard">
+  <h3><span class="knum">自编</span>综合题模拟（15 分，含解答）</h3>
+  <p><b>题：</b>某压送式气力输送系统：空气进入风机（进风口全压 H₀ = 0），经风机后依次通过管段（阻力 Δp₁ = 250 Pa）→ 喷射式加料器（阻力 Δp₂ = 180 Pa）→ 旋风分离器（阻力 Δpc = 320 Pa）→ 系统出口。出口管径 d₅ = 250 mm、出口风速 v₅ = 16 m/s，空气密度 ρ = 1.2 kg/m³。</p>
+  <p>（1）求系统出口动压 Hd₅ 与系统出口全压 H₅；（2）求风机出口断面 1-1 的全压 H₁；（3）求风机全压 HA；（4）若喷射加料器附加风量 q = 0.08Q₁、效率 η = 0.90，求加料器出口与进口全压比 H₂/H₁。</p>
+  <details class="ex"><summary>查看解答（按点给分）</summary>
+    <div class="ex-body">
+      <ol class="steps">
+        <li><b>（1）3 分</b>：出口静压 ps = 0；<code class="f">Hd₅ = ρv₅²/2 = 1.2×16²/2 = 153.6 Pa</code>；<code class="f">H₅ = ps + Hd₅ = 153.6 Pa</code>。</li>
+        <li><b>（2）4 分</b>：<code class="f">H₁ = H₅ + Δp₁ + Δp₂ + Δpc = 153.6 + 250 + 180 + 320 = 903.6 Pa</code>。</li>
+        <li><b>（3）4 分</b>：<code class="f">HA = H出 − H进 = H₁ − H₀ = 903.6 − 0 = 903.6 Pa</code>。<br>即风机全压 = 出口动压 153.6 Pa + 全部阻力 750 Pa。</li>
+        <li><b>（4）4 分</b>：<code class="f">Q₂ = Q₁ + q = 1.08Q₁</code>；由 <code class="f">H₁Q₁η = H₂Q₂</code> 得 <code class="f">H₂/H₁ = ηQ₁/Q₂ = 0.90/1.08 = 0.833</code>（H₂ = 0.833H₁）。</li>
+      </ol>
+      <p style="font-size:13px;color:#5b718e;margin-top:6px">提示：第（3）问若写成 H₅−H₀ = 153.6 Pa 就把 ΣΔp 丢了，这是本题最容易失分处。</p>
+    </div>
+  </details>
+</article>
+
+<h2 class="sec-h">二、简答题高频题库（4 题 × 5 分 = 20 分）</h2>
+<div class="card intro-card" style="border-left-color:#2a5aa8">
+  <p>按课件与雨课堂考点整理了 <b>16 道</b> 最可能考的简答题，每题给出 3~5 个<b>答题要点</b>（5 分题按点给分，写到要点即可）。点击题目展开要点。</p>
+</div>
+
+<div class="sa-list">
+  <details class="ex"><summary>简答 1　现代物流的内涵（四流）及其与传统物流的区别（第 1 章）</summary>
+    <div class="ex-body"><ul>
+      <li>四流：<b>实物流、信息流、商流、资金流</b>。</li>
+      <li>与传统物流相比，现代物流增加的内涵：<b>与物流相关的信息流</b>和<b>有效的物流管理</b>。</li>
+      <li>现代物流是把运输、储存、装卸、搬运、包装、流通加工、配送、信息处理等基本功能有机结合的实体流动过程。</li>
+      <li>最显著特征是<b>物流信息化</b>；现代物流观念还包括作业现代化、服务社会化、一体化、全球化、以顾客满意为第一、无库存、绿色物流。</li>
+    </ul></div>
+  </details>
+  <details class="ex"><summary>简答 2　企业物流按功能分为哪几类？企业物流系统的输入、转换、输出各是什么？（第 1 章）</summary>
+    <div class="ex-body"><ul>
+      <li>按功能分为五类：<b>企业生产物流、供应物流、销售物流、回收物流、废弃物物流</b>。</li>
+      <li><b>输入</b>=供应物流（起始阶段）：采购、采购运输、库存管理、用料管理、供应输送。</li>
+      <li><b>转换</b>=生产物流（核心部分）：起于原材料、配件、设备投入，止于成品库再运到中转部门或直接配送用户。</li>
+      <li><b>输出</b>=销售物流：企业物流的终点，同时是宏观物流的始点。</li>
+    </ul></div>
+  </details>
+  <details class="ex"><summary>简答 3　物流技术装备的配置原则有哪些？（第 1 章）</summary>
+    <div class="ex-body"><ul>
+      <li>合理性原则（机械化改善劳动条件、设备适用、集成配套）。</li>
+      <li>物流运作的<b>快速性、及时性、准确性和经济性</b>原则。</li>
+      <li>选用物流器具和设备的<b>标准化</b>原则；较强<b>灵活性、适应性</b>原则。</li>
+      <li><b>充分利用空间</b>；<b>减少人力搬运</b>（减少弯腰、步行距离）。</li>
+    </ul></div>
+  </details>
+  <details class="ex"><summary>简答 4　集装的目的与原则是什么？集装器具有哪四类？（第 2 章）</summary>
+    <div class="ex-body"><ul>
+      <li>目的：有利于装卸、运输、储存，有利于降低物流成本。</li>
+      <li>原则：<b>通用化、标准化、系统化、配套化</b>（标准化是通用化的基础）。</li>
+      <li>集装器具四类：<b>集装箱、托盘、柔性集装袋、其他包装容器</b>。</li>
+      <li>集装系统三要素：工具要素、管理要素、支撑要素。</li>
+    </ul></div>
+  </details>
+  <details class="ex"><summary>简答 5　托盘分哪五大类？码盘的长、宽、高如何确定？（第 2 章）</summary>
+    <div class="ex-body"><ul>
+      <li>五大类：<b>平托盘、柱式托盘、箱式托盘、轮式托盘、特种专用托盘</b>；最通用的是<b>联运通用平托盘</b>。</li>
+      <li>码盘长度和宽度：除以<b>托盘</b>的长度和宽度作为基数，还要考虑四周超出部分。</li>
+      <li>码盘高度：适应车辆内部高度和叉车最大起升<b>高度</b>，考虑作业间隙、货物<b>重量</b>和产品原包装规格。</li>
+      <li>码垛方式：重叠式、纵横交错式、旋转交错式、正反交错式；木材加工业多用<b>捆扎法</b>紧固。</li>
+    </ul></div>
+  </details>
+  <details class="ex"><summary>简答 6　包装的功能有哪些？保护产品包括哪几方面？包装技术有哪些？（第 3 章）</summary>
+    <div class="ex-body"><ul>
+      <li>三大功能：<b>保护产品（基本功能）、方便储运、促进销售</b>。</li>
+      <li>保护产品的 4 方面：防破损变形；防化学变化；防有害生物；防异物混入和污物污染、防散失和丢失。</li>
+      <li>包装技术：防破损、防震、防虫、防霉腐、防潮防水、防锈、危险品包装技术等。</li>
+      <li>选用：木质部件长时运输/仓储→防破损、防水防潮、防霉腐、防虫；含玻璃/易碎件→加防震；短途定制家具→必须防破损。</li>
+    </ul></div>
+  </details>
+  <details class="ex"><summary>简答 7　仓储的价值体现在哪些方面？仓储系统主要参数有哪些？（第 4 章）</summary>
+    <div class="ex-body"><ul>
+      <li>三方面价值：<b>基本功能</b>（储存和保管）、<b>增值功能</b>、<b>社会功能</b>（时间调整、价格调整、衔接商品流通）。</li>
+      <li>主要参数：<b>库容量、出入库频率、库容利用系数、库存周转次数</b>；另有单位面积库容量、全员平均劳动生产率、装卸作业机械化程度、设备利用系数等。</li>
+      <li>仓储发展三阶段：人工和机械化仓储 → 自动化仓储 → 智能化仓储。</li>
+    </ul></div>
+  </details>
+  <details class="ex"><summary>简答 8　装卸搬运机械配置与选择的依据有哪些？搬运车辆选型从哪三方面评价？（第 5 章）</summary>
+    <div class="ex-body"><ul>
+      <li>配置依据 5 条：<b>作业性质和作业场合；作业运动形式；作业量；货物种类、性质；搬运距离</b>。</li>
+      <li>选型评价 3 方面：<b>性能评价、经济性评价、维修条件评价</b>。</li>
+      <li>经济性评价费用：固定费用（折旧＋购置利息）、流动费用（保养维修＋能源）、驾驶人员劳务费用。</li>
+      <li>配置指标体系 5 部分：技术、经济、适应性、组织性、人机关系指标。</li>
+    </ul></div>
+  </details>
+  <details class="ex"><summary>简答 9　带式输送机输送带的作用与橡胶带结构？跑偏原因及调整措施？（第 6 章）</summary>
+    <div class="ex-body"><ul>
+      <li>输送带作用：<b>既是承载构件，又是牵引构件</b>（载运物料、传递牵引力）。</li>
+      <li>橡胶带结构：帆布、钢丝等<b>带芯</b>承载牵引力；上、下<b>覆面橡胶</b>提高与鼓轮间摩擦系数并保护芯层。</li>
+      <li>牵引原理：靠输送带与鼓轮表面的<b>摩擦力</b>；主动鼓轮中部略突起起对中作用。</li>
+      <li>跑偏原因：鼓轮、托辊轴线与带中心线不垂直；托辊间、主从动轮不平行；带接头不平；表面粘附物料使受力不均。</li>
+      <li>调整：调整张紧轮（改向轮）位置；采用调心托辊；保持鼓轮、托辊平行且垂直带中心线；清理粘附物。</li>
+    </ul></div>
+  </details>
+  <details class="ex"><summary>简答 10　链式输送机与带式相比有何不足？牵引链条有哪些类型？链轮节圆直径由什么决定？（第 6 章）</summary>
+    <div class="ex-body"><ul>
+      <li>不足：链条重量较大、价格高；关节处易沾污磨损、可能突然断裂；运动速度不均匀、会引起动载荷（速度不宜过高）。</li>
+      <li>牵引链条类型：<b>焊接链、片式关节链、可拆链、双铰链</b>（悬式输送机最普遍用双铰链）。</li>
+      <li>牵引方式：链条与链轮链齿<b>啮合</b>传递牵引力；节圆直径由<b>链轮齿数</b>和<b>链条节距</b>决定。</li>
+      <li>支承：滑动式（阻力大、磨损快、构造简单便宜）与运行滚轮式（阻力小、适合长距离）。</li>
+    </ul></div>
+  </details>
+  <details class="ex"><summary>简答 11　气力输送装置由哪几部分组成？如何分类？（第 7 章）</summary>
+    <div class="ex-body"><ul>
+      <li>组成 4 部分：<b>动力源（风机）、管道及其附件、供料装置、分离装置</b>。</li>
+      <li>按工作性质：气力运输装置、车间木屑气力吸集装置。</li>
+      <li>按工作压力：低压 &lt;4900 Pa；中压 4900~19600 Pa；高压 &gt;19600 Pa。</li>
+      <li>按压力形式：吸入式、压出式、混合式；按混合浓度：低 &lt;0.5、中 0.5~2.0、高 &gt;2.0。</li>
+      <li>优缺点：自动化高、结构简单、可兼工艺、改善卫生；但动力消耗大（带式的 15~30 倍、链式 3~4 倍）、噪音大、物料受限。</li>
+    </ul></div>
+  </details>
+  <details class="ex"><summary>简答 12　理想伯努利方程的四个假设是什么？实际伯努利方程及 ΔP 的含义？（第 7 章）</summary>
+    <div class="ex-body"><ul>
+      <li>四个假设：①流体流态是<b>稳定流</b>；②流体是<b>理想流体</b>（不可压缩、没有粘性）；③流体<b>均匀地充满</b>整个管道；④管道对流体<b>没有阻力</b>。</li>
+      <li>成立情况：①成立；②可压缩性影响可忽略但粘性不成立；③基本成立；④不成立 → 完全成立的为①③。</li>
+      <li>理想方程：P₁ + ρv₁²/2 + ρgh₁ = P₂ + ρv₂²/2 + ρgh₂；空气位能可忽略：P₁ + ρv₁²/2 = P₂ + ρv₂²/2。</li>
+      <li>实际方程：<b>P₁ + ρv₁²/2 = P₂ + ρv₂²/2 + ΔP</b>，ΔP 为两断面间压力损失，用于克服管道阻力和空气分子间摩擦阻力。</li>
+    </ul></div>
+  </details>
+  <details class="ex"><summary>简答 13　吸气段与压气段压力分布有何特点？风机风压如何表示？（第 7 章）</summary>
+    <div class="ex-body"><ul>
+      <li>吸气口：全压 H=0，静压 <b>P = −Hd = −ρv²/2</b>（负值）；吸气段全压为负，全部用于克服管段阻力。</li>
+      <li>压气段：出风口静压 P=0，全压 <b>H=Hd</b>；同直径时静压全部用于克服管道阻力，全压还要维持速度。</li>
+      <li>无论吸气段还是压气段，<b>动压皆为正值</b>。</li>
+      <li>风机风压：<b>H风 = H出 − H进 = H₄ − H₃</b>（也等于 |H₄|+|H₃|）；系统形式 <b>H风 = ΔP₁₃ + ΔP₄₅ + Hd出口</b>。</li>
+      <li>管段压损：等于起止断面全压之差 H₁−H₂；两断面速度相等时等于静压差 P₁−P₂。</li>
+    </ul></div>
+  </details>
+  <details class="ex"><summary>简答 14　什么是混合浓度？取值多少？水平管内稳定输送状态与物料悬浮原因？（第 7 章）</summary>
+    <div class="ex-body"><ul>
+      <li>混合浓度：固、气两相流量之比；未特别说明时指<b>流出重量混合浓度 μ = Gm/Ga</b>。</li>
+      <li>取值：气力吸集装置 μ ≤ <b>0.2</b>；气力运输装置 μ = 1~4（常用 1~2，经济取 2~4）。</li>
+      <li>水平管稳定输送（悬浮输送）状态：<b>悬浮流、管底流、疏密流</b>；停滞流、部分流、柱塞流为不稳定状态。</li>
+      <li>悬浮原因（5 点）：紊流垂直分速度的升力；速度梯度造成的静压差上升力；粒子旋转的环流产生上下表面静压差（马格努斯效应）；不规则粒子受推力的垂直分力；粒子间及与管壁碰撞的反作用力。</li>
+    </ul></div>
+  </details>
+  <details class="ex"><summary>简答 15　混合气流压损分哪几类？弯管局部阻力的影响因素与减小措施？（第 7 章）</summary>
+    <div class="ex-body"><ul>
+      <li>压损 4 类：<b>沿程损失、局部损失、直立管段提升物料和空气的压损、使物料加速的压损</b>。</li>
+      <li>弯管局部阻力因素：管径、弯曲角度、曲率半径（R）、混合浓度、物料性质、气流流向。</li>
+      <li>减小措施：减少弯管数目；尽量倾斜提升，必须直立时先垂直后水平；相邻弯管距离 ≥15D；增大 R/D（要求 &gt;2，气力运输取 5~8）；内壁光滑、折管至少 6 折。</li>
+      <li>合理三通：汇合角 ≤8~10°（木材工业允许 ≤15°）；支管弯头距汇合处 L ≥ 3d₂ 或 &gt;500 mm；汇合处两股气流速度相等。</li>
+    </ul></div>
+  </details>
+  <details class="ex"><summary>简答 16　旋风分离器原理、性能参数、串并联特点；离心风机与罗茨风机对比？（第 7 章）</summary>
+    <div class="ex-body"><ul>
+      <li>旋风分离器：利用物料与空气的<b>离心力不同</b>分离；性能参数：<b>压力损失、分离效率、处理风量、气流速度</b>。</li>
+      <li>串联：风量仍为单个、阻力为各分离器阻力之和、效率比单个高（小于各效率之和）→ 目的<b>提高分离效率</b>。</li>
+      <li>并联：风量为各分离器风量之和、阻力等于单个分离器的阻力、效率同单个 → 目的<b>提高处理风量</b>。</li>
+      <li>离心式风机：风量可调、允许物料通过、风压微变会引起风量大变、轴功率随流量增大（启动关阀）；罗茨风机（容积式）：风量不随阻力变化、不允许物料通过、轴功率随压力变化（启动开阀），适合长距离、高浓度。</li>
+      <li>风机组合：<b>串联增大风压，并联提供更大风量</b>；组合风机型号规格和转速应基本相同。</li>
+    </ul></div>
+  </details>
+</div>
 
   </section>
 
