@@ -1759,14 +1759,15 @@ footer{margin-top:26px;padding:16px 20px 26px;text-align:center;color:#7a8ca3;fo
 
 <article class="kcard">
   <h3><span class="knum">模型 2</span>并联吸入段 → 风机压头（手写笔记 1）</h3>
-  <p><b>已知：</b>两支管 Δp₁ = 60 Pa、Δp₂ = 68 Pa；汇合点至风机进口段阻力 Δpλ = 80 Pa；压出段 H出 = 20 Pa。</p>
+  <p><b>已知：</b>两支管 Δp₁ = 60 Pa、Δp₂ = 58 Pa；汇合点至风机进口段阻力 Δpλ = 80 Pa；压出段 H出 = 20 Pa。</p>
   <ol class="steps">
-    <li>并联管段折合：<code class="f">H分 = −max(|Δp₁|, |Δp₂|) = −max(60, 68) = −60 Pa</code></li>
+    <li>并联管段折合：<code class="f">H分 = −max(|Δp₁|, |Δp₂|) = −max(60, 58) = −60 Pa</code></li>
     <li>至风机进口：<code class="f">H分 = H内进 + Δpλ</code> → <code class="f">H内进 = H分 − Δpλ = −60 − 80 = −140 Pa</code></li>
     <li>入口校核：<code class="f">H0 = H分 + Δp12 = −60 + 60 = 0 Pa</code>，与进口通大气 H0=0 一致。
       <div class="fb-warn">⚠ 原稿此行写成 “H0 = −60 + 80 = 20 Pa?”（作者自己打了问号）；上一行明确 Δp12=60 Pa，故 80 系笔误，应为 −60+60=0 Pa。</div></li>
     <li>风机所需压头：<code class="f">H用 = |H内进| + |H出| = 140 + 20 = 160 Pa</code>（= H出 − H内进 = 20−(−140)）</li>
   </ol>
+  <div class="fb-warn">⚠ 原稿数值说明：豆包整理稿把支管 α₂ 的阻力记为 68 Pa，但原稿写 “H分 = −max = −60 Pa” 且用 Δp₁₂ = 60 得 H₀ = 0；按这两条反推 α₂ 应 ≤60 Pa（本页取 58 Pa，手写字形也可能是 58）。若按 68 Pa，则 H分=−68、H内进=−148、H用=168 Pa，且 Δp₁₂ 应取 68 才自洽。</div>
   <div class="qref">原图：手写笔记 1（并联吸入段示意）</div>
 </article>
 
